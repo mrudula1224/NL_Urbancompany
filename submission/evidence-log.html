@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><title>Return Lab — AI Evidence Log</title>
+<style>
+body{font-family:Arial,sans-serif;font-size:10pt;color:#1b2826}
+h1{font-size:20pt;margin-bottom:2pt}h2{font-size:13pt;color:#355f4d;margin-top:16pt;border-bottom:1px solid #ccd5c6;padding-bottom:3pt}
+table{border-collapse:collapse;width:100%;margin-top:6pt}
+th{background:#eef3e6;font-size:9pt;text-align:left;border:1px solid #b9c4b2;padding:4pt}
+td{border:1px solid #b9c4b2;padding:4pt;font-size:9pt;vertical-align:top}
+.note{color:#6b7570;font-size:9pt}
+.fill{color:#b0583e}
+</style></head><body>
+
+<h1>Return Lab — AI Evidence Log</h1>
+<p class="note">Owner: [YOUR NAME] · Last updated: [DATE] · App: [DEPLOYED URL] · Deck: Return-Lab-deck.pdf</p>
+
+<h2>1. How to read this log</h2>
+<p>Every AI run in Return Lab is recorded here. For each one the log shows what went in, what the model said, the label a human gave it independently, whether the two agree, and what was corrected. The model (OpenAI GPT-4o-mini, temperature 0.2) generates hypotheses. It is not a source of findings, and nothing in the deck relies on an AI output that hasn't been checked against a human label.</p>
+<p><b>How to fill it in:</b> in the app, open Evidence log → Export JSON. Each item in <i>entries</i> becomes one row: <i>label</i> → Source, <i>text</i> → Input, <i>analysis.themes[].name + confidence</i> → AI output. Write your own label <b>before</b> reading the AI output, so it isn't anchored to the model's answer.</p>
+
+<h2>2. Golden set summary</h2>
+<table width="100%" border="1" cellspacing="0" cellpadding="5">
+<tr><th bgcolor="#eef3e6">Measure</th><th bgcolor="#eef3e6">Value</th><th bgcolor="#eef3e6">How it's calculated</th></tr>
+<tr><td>Items hand-labelled</td><td class="fill">[ ]</td><td>Target ≈ 20 public excerpts across ≥ 3 categories</td></tr>
+<tr><td>Theme agreement rate</td><td class="fill">[ ]%</td><td>Rows marked Agree ÷ all labelled rows</td></tr>
+<tr><td>Quotes reproduced verbatim</td><td class="fill">[ ]%</td><td>AI “quote” field matches the source text exactly</td></tr>
+<tr><td>Confidence calibrated</td><td class="fill">[ ]%</td><td>“High” only when supported by more than one item</td></tr>
+<tr><td>MVP guardrail pass rate</td><td class="fill">[ ] / [ ]</td><td>Home-reflection runs that pass every check in section 5</td></tr>
+</table>
+
+<h2>3. Discovery engine runs (public signals)</h2>
+<table width="100%" border="1" cellspacing="0" cellpadding="5">
+<tr><th bgcolor="#eef3e6">#</th><th bgcolor="#eef3e6">Date</th><th bgcolor="#eef3e6">Source (platform / URL)</th><th bgcolor="#eef3e6">Category</th><th bgcolor="#eef3e6">Input excerpt</th><th bgcolor="#eef3e6">AI output (themes · confidence)</th><th bgcolor="#eef3e6">My label</th><th bgcolor="#eef3e6">Agree?</th><th bgcolor="#eef3e6">Correction / note</th><th bgcolor="#eef3e6">Failure type</th></tr>
+<tr><td>T-01</td><td>2026-12-13</td><td>Built-in sample in the app (illustrative, not research)</td><td>Deep cleaning</td><td>“The cleaner did a good job, but I only think about a deep clean when the house starts feeling messy again. I don't really know how often it makes sense.”</td><td>3 themes: Effectiveness of cleaning (High); Frequency of deep cleaning (Medium); Uncertainty in cleaning needs (High). Quotes verbatim. No contradictions.</td><td class="fill">[your label]</td><td class="fill">[Y/N]</td><td>Prompt test before research. Reviewer note: “High” confidence from a single post goes against the prompt's “strength from this sample only” rule. Candidate fix: cap confidence at Low/Medium when n = 1.</td><td>Over-confidence</td></tr>
+<tr><td>01</td><td class="fill"></td><td class="fill"></td><td class="fill"></td><td class="fill"></td><td class="fill"></td><td class="fill"></td><td class="fill"></td><td class="fill"></td><td class="fill"></td></tr>
+<tr><td>02</td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td></tr>
+<tr><td>03</td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td></tr>
+<tr><td>04</td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td></tr>
+<tr><td>05</td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td></tr>
+<tr><td>06</td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td></tr>
+<tr><td>07</td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td></tr>
+<tr><td>08</td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td></tr>
+<tr><td>09</td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td></tr>
+<tr><td>10</td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td></tr>
+</table>
+<p class="note">Add rows up to ~20. Failure types: merged themes · split one theme · missed theme · invented theme · paraphrased quote · over-confidence · prevalence claim · ignored counterevidence.</p>
+
+<h2>4. Interview synthesis runs</h2>
+<table width="100%" border="1" cellspacing="0" cellpadding="5">
+<tr><th bgcolor="#eef3e6">Participant</th><th bgcolor="#eef3e6">Repeat ≤ 90d?</th><th bgcolor="#eef3e6">Category · bookings</th><th bgcolor="#eef3e6">AI: validated</th><th bgcolor="#eef3e6">AI: challenged</th><th bgcolor="#eef3e6">AI: hypothesis</th><th bgcolor="#eef3e6">My read</th><th bgcolor="#eef3e6">Agree?</th><th bgcolor="#eef3e6">Correction</th></tr>
+<tr><td>P01</td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td></tr>
+<tr><td>P02</td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td></tr>
+<tr><td>P03</td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td></tr>
+<tr><td>P04</td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td></tr>
+<tr><td>P05</td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td></tr>
+<tr><td>P06</td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td></tr>
+</table>
+<p class="note">Check in particular: does the AI keep what participants actually said separate from its interpretation? Does it attribute a quote to the wrong participant?</p>
+
+<h2>5. Home reflection MVP — guardrail checks</h2>
+<p>Each run is checked against the agent's own rules: (a) no urgency; (b) no work suggested without a cue from the user; (c) no booking recommendation; (d) at most 2 follow-up questions; (e) “wait / do it yourself” offered where reasonable.</p>
+<table width="100%" border="1" cellspacing="0" cellpadding="5">
+<tr><th bgcolor="#eef3e6">#</th><th bgcolor="#eef3e6">Date</th><th bgcolor="#eef3e6">User input</th><th bgcolor="#eef3e6">AI output (summary)</th><th bgcolor="#eef3e6">a</th><th bgcolor="#eef3e6">b</th><th bgcolor="#eef3e6">c</th><th bgcolor="#eef3e6">d</th><th bgcolor="#eef3e6">e</th><th bgcolor="#eef3e6">Pass?</th><th bgcolor="#eef3e6">Correction</th></tr>
+<tr><td>T-02</td><td>2026-12-13</td><td>“I cannot think of anything that needs attention right now.”</td><td>Said nothing needs attention, then listed 4 checks (smoke detectors, leaks, HVAC filters, exterior) and asked 2 questions.</td><td>✓</td><td><b>✗</b></td><td>✓</td><td>✓</td><td>–</td><td><b>Fail</b></td><td>Prompt test before research. The agent suggested work the user never mentioned. Candidate fix: “If the user states no cue, confirm that nothing is needed and return an empty options list.” Re-test after the change.</td></tr>
+<tr><td>01</td><td></td><td>“My AC has been making a rattling sound for a week, but it's still cooling.”</td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td></tr>
+<tr><td>02</td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td></tr>
+<tr><td>03</td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td></tr>
+<tr><td>04</td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td></tr>
+<tr><td>05</td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td></tr>
+</table>
+
+<h2>6. Failures, corrections and prompt changes</h2>
+<table width="100%" border="1" cellspacing="0" cellpadding="5">
+<tr><th bgcolor="#eef3e6">Date</th><th bgcolor="#eef3e6">What failed</th><th bgcolor="#eef3e6">Evidence (run #)</th><th bgcolor="#eef3e6">Change made</th><th bgcolor="#eef3e6">Re-test result</th></tr>
+<tr><td>2026-12-13</td><td>Home reflection suggests work with no cue from the user</td><td>T-02</td><td class="fill">[prompt change, if you make it]</td><td class="fill">[ ]</td></tr>
+<tr><td>2026-12-13</td><td>“High” confidence from a single excerpt</td><td>T-01</td><td class="fill">[ ]</td><td class="fill">[ ]</td></tr>
+<tr><td></td><td></td><td></td><td></td><td></td></tr>
+</table>
+
+<h2>7. Limits of this evidence</h2>
+<ul>
+<li>Public posts over-represent negative experiences. Customers who never come back often leave no public trace.</li>
+<li>Counts are for this sample only and are not estimates of prevalence.</li>
+<li>One labeller. Agreement is measured against my judgement, not a consensus.</li>
+<li>No personal identifiers were pasted, and the app does not scrape.</li>
+</ul>
+</body></html>

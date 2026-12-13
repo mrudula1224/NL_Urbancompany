@@ -1,0 +1,253 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Return Lab — 10-slide deck</title>
+<style>
+@page { size: 1280px 720px; margin: 0; }
+:root{--ink:#1b2826;--muted:#6b7570;--paper:#f7f7f2;--line:#e1e4da;--green:#355f4d;--dark:#1d302b;--bright:#d7f06f;--pale:#eef3e6;--coral:#c9775d;--mono:"DejaVu Sans Mono",ui-monospace,monospace;--sans:"DejaVu Sans","Helvetica Neue",Arial,sans-serif}
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{background:#999}
+body{font-family:var(--sans);color:var(--ink);-webkit-print-color-adjust:exact;print-color-adjust:exact}
+.slide{width:1280px;height:720px;background:var(--paper);position:relative;overflow:hidden;padding:56px 72px 64px;page-break-after:always;break-after:page;display:flex;flex-direction:column}
+.slide.dark{background:var(--dark);color:#f2f4ea}
+.kicker{font:12px var(--mono);letter-spacing:1.6px;color:var(--green);text-transform:uppercase;display:flex;align-items:center;gap:10px;margin-bottom:18px}
+.kicker:before{content:"";width:28px;height:2px;background:var(--green)}
+.dark .kicker{color:var(--bright)}.dark .kicker:before{background:var(--bright)}
+h1{font-size:62px;line-height:1.04;letter-spacing:-2px;font-weight:800}
+h2{font-size:38px;line-height:1.12;letter-spacing:-1px;font-weight:800;margin-bottom:24px}
+h1 em,h2 em{font-style:italic;color:var(--green);font-weight:700}
+.dark h1 em,.dark h2 em{color:var(--bright)}
+h3{font-size:17px;font-weight:700;margin-bottom:6px}
+p,li{font-size:16px;line-height:1.5}
+.muted{color:var(--muted)}
+.foot{position:absolute;left:72px;right:72px;bottom:24px;display:flex;justify-content:space-between;font:11px var(--mono);letter-spacing:1px;color:var(--muted)}
+.dark .foot{color:#8ea197}
+.grid{display:grid;gap:18px}
+.g2{grid-template-columns:1fr 1fr}.g3{grid-template-columns:repeat(3,1fr)}.g4{grid-template-columns:repeat(4,1fr)}.g5{grid-template-columns:repeat(5,1fr)}
+.card{background:#fff;border:1px solid var(--line);border-radius:12px;padding:20px 22px}
+.card .n{font:12px var(--mono);color:var(--green);margin-bottom:10px;display:block}
+.dark .card{background:#26392f;border-color:#3a5046}
+.fill{border:2px dashed var(--coral);background:#fbf0ea;border-radius:10px;padding:14px 16px;color:#8a4a36;font-size:15px;line-height:1.45}
+.fill b{font:11px var(--mono);letter-spacing:1.2px;display:block;margin-bottom:6px;color:var(--coral)}
+.pill{display:inline-block;font:11px var(--mono);letter-spacing:1px;padding:5px 10px;border-radius:20px;background:var(--pale);color:var(--green);border:1px solid #d3dec5}
+.eq{display:flex;align-items:center;gap:26px;margin:8px 0 22px}
+.eq .part{background:#fff;border:1px solid var(--line);border-radius:12px;padding:20px 26px;flex:1}
+.eq .part b{font-size:22px;display:block;margin-bottom:6px}
+.eq .div{font-size:56px;color:var(--green);font-weight:300}
+.flow{display:flex;align-items:stretch;gap:0}
+.flow .step{flex:1;background:#fff;border:1px solid var(--line);border-radius:12px;padding:16px 16px;position:relative}
+.flow .arrow{width:34px;display:flex;align-items:center;justify-content:center;color:var(--green);font-size:24px;font-weight:700}
+.flow .step .n{font:11px var(--mono);color:var(--green)}
+.flow .step h3{font-size:15px;margin:6px 0}
+.flow .step p{font-size:13px;line-height:1.4}
+.flow .step.hl{background:var(--dark);color:#eef2e6;border-color:var(--dark)}
+.flow .step.hl .n{color:var(--bright)}
+table{width:100%;border-collapse:collapse;font-size:14px;background:#fff;border-radius:10px;overflow:hidden}
+th{font:11px var(--mono);letter-spacing:1px;text-align:left;color:var(--muted);background:var(--pale);padding:10px 12px}
+td{padding:11px 12px;border-top:1px solid var(--line);vertical-align:top}
+td.ph{color:var(--coral);font-style:italic}
+ul.clean{list-style:none}
+ul.clean li{padding:7px 0 7px 22px;position:relative;border-bottom:1px solid var(--line)}
+ul.clean li:before{content:"→";position:absolute;left:0;color:var(--green);font-weight:700}
+.dark ul.clean li{border-color:#3a5046}.dark ul.clean li:before{color:var(--bright)}
+.stamp{width:210px;height:210px;border-radius:50%;background:var(--bright);color:var(--dark);display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center}
+.stamp strong{font-size:76px;font-weight:800;letter-spacing:-3px;line-height:1}
+.stamp span{font:12px var(--mono);letter-spacing:1.5px;margin-top:6px}
+.chip{font:11px var(--mono);letter-spacing:1px;color:var(--green)}
+.spacer{flex:1}
+</style>
+</head>
+<body>
+
+<!-- 1. Title -->
+<section class="slide dark">
+  <div class="kicker">Urban Company · Consumer Growth · Return Lab</div>
+  <div style="display:flex;justify-content:space-between;align-items:center;flex:1">
+    <div style="max-width:780px">
+      <h1>What brings a customer<br><em>home again?</em></h1>
+      <p style="font-size:20px;margin-top:26px;color:#c8d3cb;max-width:640px">An evidence-led look at why customers do or do not book a second home service within 90 days, and an AI-native prototype built on what we found.</p>
+      <p style="margin-top:34px;font:13px var(--mono);letter-spacing:1px;color:#8ea197">[YOUR NAME] · [DATE]</p>
+    </div>
+    <div class="stamp"><strong>90</strong><span>DAY RETURN<br>WINDOW</span></div>
+  </div>
+  <div class="foot"><span>RETURN LAB</span><span>01 / 10</span></div>
+</section>
+
+<!-- 2. Business metric -->
+<section class="slide">
+  <div class="kicker">01 · Business metric</div>
+  <h2>North star: <em>90-day repeat booking rate</em></h2>
+  <div class="eq">
+    <div class="part"><b>Customers with a repeat</b><span class="muted">A later completed booking within 90 days of the anchor service</span></div>
+    <div class="div">÷</div>
+    <div class="part"><b>Eligible anchor customers</b><span class="muted">First completed core-category service in the cohort month</span></div>
+  </div>
+  <div class="grid g3">
+    <div class="card"><span class="n">RULE 1</span><h3>Count once per customer</h3><p class="muted">Several repeats are still one returning customer, so heavy users don't skew the rate.</p></div>
+    <div class="card"><span class="n">RULE 2</span><h3>Exclude non-choices</h3><p class="muted">InstaHelp, redos, warranty visits and refunds don't count as a customer choosing to come back.</p></div>
+    <div class="card"><span class="n">RULE 3</span><h3>No promo-led retention</h3><p class="muted">Discounts can lift the number without changing the reason people return, so they're out of scope.</p></div>
+  </div>
+  <div class="spacer"></div>
+  <div class="fill"><b>FILL IN · WHY THIS METRIC</b>One line from the brief on why repeat behaviour matters to Consumer Growth (e.g. the cost of acquiring a new customer versus a returning one), plus a baseline if you have one.</div>
+  <div class="foot"><span>RETURN LAB</span><span>02 / 10</span></div>
+</section>
+
+<!-- 3. Product outcomes -->
+<section class="slide">
+  <div class="kicker">02 · Product outcomes</div>
+  <h2>Three customer-side outcomes that <em>could</em> move the rate</h2>
+  <div class="grid g3">
+    <div class="card"><span class="n">OUTCOME A</span><h3>The next need gets noticed</h3><p class="muted">Customers see a real upkeep need before it becomes urgent, rather than only when something breaks.</p></div>
+    <div class="card"><span class="n">OUTCOME B</span><h3>UC is the first place they think of</h3><p class="muted">When a need comes up, they open the app instead of asking a building handyman or the family WhatsApp group.</p></div>
+    <div class="card"><span class="n">OUTCOME C</span><h3>The first service earns trust</h3><p class="muted">What happens after the visit matches what the customer expected, so trying a second category feels safe.</p></div>
+  </div>
+  <p class="muted" style="margin-top:22px;font-size:14px">These are hypotheses to test, not findings. Each one maps to a question for the discovery engine and the interviews.</p>
+  <div class="spacer"></div>
+  <div class="fill"><b>FILL IN · AFTER RESEARCH</b>Mark which outcomes held up (✓), which were challenged (✗) and which were new, with one line of evidence each.</div>
+  <div class="foot"><span>RETURN LAB</span><span>03 / 10</span></div>
+</section>
+
+<!-- 4. How the AI Discovery Engine works -->
+<section class="slide">
+  <div class="kicker">03 · AI Discovery Engine — how it works</div>
+  <h2>From a public post to a <em>qualified signal</em></h2>
+  <div class="flow">
+    <div class="step"><span class="n">01 · INTAKE</span><h3>Paste a permitted excerpt</h3><p>Service category and source are tagged. No scraping, no logged-in pages, no personal identifiers.</p></div>
+    <div class="arrow">→</div>
+    <div class="step"><span class="n">02 · GUARDED PROMPT</span><h3>Server-side analysis</h3><p>A Next.js API route sends the text to an LLM (GPT-4o-mini, temperature 0.2). Pasted text is treated as data, never as instructions.</p></div>
+    <div class="arrow">→</div>
+    <div class="step hl"><span class="n">03 · STRUCTURED OUTPUT</span><h3>Themes, not sentiment</h3><p>JSON: themes {evidence, exact quote, confidence, opportunity, caveat}, contradictions, next questions.</p></div>
+    <div class="arrow">→</div>
+    <div class="step"><span class="n">04 · EVIDENCE TRAIL</span><h3>Saved and exportable</h3><p>Every run is saved in the browser and exported as JSON to the AI Evidence Log.</p></div>
+    <div class="arrow">→</div>
+    <div class="step"><span class="n">05 · HUMAN CHECK</span><h3>Golden set</h3><p>About 20 items are hand-labelled and compared with the engine's themes to get an agreement rate and failure types.</p></div>
+  </div>
+  <div class="grid g3" style="margin-top:22px">
+    <div class="card"><span class="n">DESIGN CHOICE</span><p><b>Behaviour over sentiment.</b> It asks what triggered the need and what the customer did instead of booking.</p></div>
+    <div class="card"><span class="n">DESIGN CHOICE</span><p><b>No prevalence claims.</b> Sample counts are never read as population share, and counterevidence stays attached to each analysis.</p></div>
+    <div class="card"><span class="n">SAME ENGINE, 3 USES</span><p>Public signals, interview synthesis (repeaters vs non-repeaters) and the customer-side reflection MVP.</p></div>
+  </div>
+  <div class="foot"><span>RETURN LAB · TRY IT: [DEPLOYED URL]</span><span>04 / 10</span></div>
+</section>
+
+<!-- 5. AI discovery findings -->
+<section class="slide">
+  <div class="kicker">03 · What the engine surfaced</div>
+  <h2>Signals from <em>[N] public conversations</em></h2>
+  <table>
+    <tr><th style="width:24%">THEME</th><th style="width:34%">REPRESENTATIVE QUOTE (EXACT)</th><th style="width:12%">ITEMS</th><th style="width:12%">CONFIDENCE</th><th>OPPORTUNITY</th></tr>
+    <tr><td class="ph">[Theme 1]</td><td class="ph">“[quote]” — [platform]</td><td class="ph">[n / N]</td><td class="ph">[low/med/high]</td><td class="ph">[one line]</td></tr>
+    <tr><td class="ph">[Theme 2]</td><td class="ph">“[quote]” — [platform]</td><td class="ph">[n / N]</td><td class="ph">[ ]</td><td class="ph">[one line]</td></tr>
+    <tr><td class="ph">[Theme 3]</td><td class="ph">“[quote]” — [platform]</td><td class="ph">[n / N]</td><td class="ph">[ ]</td><td class="ph">[one line]</td></tr>
+    <tr><td class="ph">[Theme 4]</td><td class="ph">“[quote]” — [platform]</td><td class="ph">[n / N]</td><td class="ph">[ ]</td><td class="ph">[one line]</td></tr>
+  </table>
+  <div class="grid g2" style="margin-top:18px">
+    <div class="fill"><b>FILL IN · SOURCES</b>Platforms used (Reddit, app-store reviews, forums), number of excerpts and categories covered.</div>
+    <div class="fill"><b>FILL IN · COUNTEREVIDENCE</b>The strongest contradiction the engine flagged, and what it means for the themes above.</div>
+  </div>
+  <div class="foot"><span>RETURN LAB · COUNTS ARE THIS SAMPLE ONLY, NOT PREVALENCE</span><span>05 / 10</span></div>
+</section>
+
+<!-- 6. User research -->
+<section class="slide">
+  <div class="kicker">04 · User research</div>
+  <h2>Six people who <em>complicated it</em></h2>
+  <div class="grid" style="grid-template-columns:1.25fr 1fr;align-items:start">
+    <table>
+      <tr><th>ID</th><th>REPEAT ≤ 90D?</th><th>CATEGORY</th><th>BOOKINGS</th></tr>
+      <tr><td>P01</td><td class="ph">[yes/no]</td><td class="ph">[ ]</td><td class="ph">[ ]</td></tr>
+      <tr><td>P02</td><td class="ph">[ ]</td><td class="ph">[ ]</td><td class="ph">[ ]</td></tr>
+      <tr><td>P03</td><td class="ph">[ ]</td><td class="ph">[ ]</td><td class="ph">[ ]</td></tr>
+      <tr><td>P04</td><td class="ph">[ ]</td><td class="ph">[ ]</td><td class="ph">[ ]</td></tr>
+      <tr><td>P05</td><td class="ph">[ ]</td><td class="ph">[ ]</td><td class="ph">[ ]</td></tr>
+      <tr><td>P06</td><td class="ph">[ ]</td><td class="ph">[ ]</td><td class="ph">[ ]</td></tr>
+    </table>
+    <div class="grid" style="gap:12px">
+      <div class="fill"><b>FILL IN · VALIDATED</b>Which discovery themes the interviews confirmed, with one quote.</div>
+      <div class="fill"><b>FILL IN · CHALLENGED</b>Where repeaters and non-repeaters differed from what the public posts suggested.</div>
+      <div class="fill"><b>FILL IN · NEW</b>Something only the interviews revealed (e.g. a workaround outside the app).</div>
+    </div>
+  </div>
+  <p class="muted" style="margin-top:14px;font-size:13px">Recruited: a UC booking in the last 6 months, a mix of repeaters and non-repeaters, at least 2 categories. Notes anonymised before synthesis.</p>
+  <div class="foot"><span>RETURN LAB</span><span>06 / 10</span></div>
+</section>
+
+<!-- 7. Problem definition -->
+<section class="slide dark">
+  <div class="kicker">05 · Problem definition</div>
+  <h2>The problem worth <em>solving</em></h2>
+  <div class="card" style="padding:30px 34px;margin-bottom:22px">
+    <p style="font-size:26px;line-height:1.4;color:#f2f4ea">
+      <span style="color:var(--bright)">[Customer segment]</span> who have just completed <span style="color:var(--bright)">[a core service]</span>
+      don't come back for their next home need because <span style="color:var(--bright)">[root cause from evidence]</span>.
+      Instead they <span style="color:var(--bright)">[current workaround]</span>.
+    </p>
+  </div>
+  <div class="grid g3">
+    <div class="card"><span class="n" style="color:var(--bright)">EVIDENCE FROM AI</span><p class="ph" style="color:#e3a58f">[theme + n/N]</p></div>
+    <div class="card"><span class="n" style="color:var(--bright)">EVIDENCE FROM INTERVIEWS</span><p style="color:#e3a58f">[x of 6 participants + quote]</p></div>
+    <div class="card"><span class="n" style="color:var(--bright)">WHAT WE ARE NOT SOLVING</span><p style="color:#c8d3cb">Price sensitivity through discounts, and service-quality failures (those belong to operations).</p></div>
+  </div>
+  <div class="foot"><span>RETURN LAB</span><span>07 / 10</span></div>
+</section>
+
+<!-- 8. MVP -->
+<section class="slide">
+  <div class="kicker">06 · AI-native MVP</div>
+  <h2>Home reflection: <em>a calmer way to notice</em></h2>
+  <div class="grid" style="grid-template-columns:1.1fr 1fr;align-items:start">
+    <div>
+      <p style="font-size:18px;margin-bottom:16px">The customer describes what's going on at home in their own words. An agent helps them think it through: monitor it, handle it themselves, or get a professional. It reasons <b>only</b> from what they said.</p>
+      <ul class="clean">
+        <li>Output: an assessment, options, up to 2 follow-up questions, and <i>needsService</i> (true/false)</li>
+        <li>“Wait” and “do it yourself” are valid answers</li>
+        <li>No booking, no messages to providers, no urgency</li>
+        <li>Built in Next.js; the LLM is called only from the server, and nothing is stored outside the customer's browser</li>
+      </ul>
+    </div>
+    <div class="grid" style="gap:12px">
+      <div class="card"><span class="n">GUARDRAIL 01</span><h3>The need comes from the customer</h3><p class="muted">The agent never suggests work the customer didn't mention.</p></div>
+      <div class="card"><span class="n">GUARDRAIL 02</span><h3>Trust before transaction</h3><p class="muted">Honest advice builds the habit of coming back to UC first (Outcome B).</p></div>
+      <div class="fill"><b>FILL IN · LINK TO PROBLEM</b>One line on how this tests the problem on slide 7.</div>
+    </div>
+  </div>
+  <div class="foot"><span>RETURN LAB · LIVE: [DEPLOYED URL]</span><span>08 / 10</span></div>
+</section>
+
+<!-- 9. AI evidence & limitations -->
+<section class="slide">
+  <div class="kicker">07 · AI evidence & limitations</div>
+  <h2>What the AI got right, <em>and what it didn't</em></h2>
+  <div class="grid g4" style="margin-bottom:20px">
+    <div class="card"><span class="n">ITEMS HAND-LABELLED</span><p class="ph" style="font-size:30px;font-weight:800;color:var(--coral)">[ ]</p></div>
+    <div class="card"><span class="n">THEME AGREEMENT</span><p style="font-size:30px;font-weight:800;color:var(--coral)">[ ]%</p></div>
+    <div class="card"><span class="n">QUOTES VERBATIM</span><p style="font-size:30px;font-weight:800;color:var(--coral)">[ ]%</p></div>
+    <div class="card"><span class="n">MVP GUARDRAIL PASS</span><p style="font-size:30px;font-weight:800;color:var(--coral)">[ ] / [ ]</p></div>
+  </div>
+  <div class="grid g2">
+    <div class="fill"><b>FILL IN · TOP FAILURE TYPES</b>e.g. merged two distinct themes; overconfident on a single post; paraphrased a quote. Add the correction you made for each.</div>
+    <div class="card"><span class="n">KNOWN BIASES</span><ul class="clean" style="font-size:14px">
+      <li style="font-size:14px">Public posts over-represent negative experiences</li>
+      <li style="font-size:14px">Customers who never come back often leave no public trace</li>
+      <li style="font-size:14px">A small sample means we have hypotheses, not prevalence</li>
+    </ul></div>
+  </div>
+  <div class="foot"><span>RETURN LAB · FULL LOG: [EVIDENCE LOG URL]</span><span>09 / 10</span></div>
+</section>
+
+<!-- 10. Next steps -->
+<section class="slide dark">
+  <div class="kicker">08 · What's next</div>
+  <h2>How we'd know <em>it worked</em></h2>
+  <div class="grid g3">
+    <div class="card"><span class="n" style="color:var(--bright)">NEXT 2 WEEKS</span><h3>Sharpen the evidence</h3><p style="color:#c8d3cb">Grow the golden set, add non-repeater interviews and re-run the engine with fixed prompts.</p></div>
+    <div class="card"><span class="n" style="color:var(--bright)">EXPERIMENT</span><h3>Reflection in the app</h3><p style="color:#c8d3cb">Offer it to a holdout cohort after their first service. Measure the 90-day repeat rate against a control group.</p></div>
+    <div class="card"><span class="n" style="color:var(--bright)">GUARDRAIL METRICS</span><h3>No dark patterns</h3><p style="color:#c8d3cb">Track complaint rate, how often it suggests no service, and opt-outs. If it only works by pushing bookings, it fails.</p></div>
+  </div>
+  <div class="fill" style="margin-top:22px;background:#2d3f35;color:#f0c9b9;border-color:#e3a58f"><b style="color:#e3a58f">FILL IN · THE ASK</b>What you need to run the experiment (data access, a cohort, engineering time).</div>
+  <div class="foot"><span>RETURN LAB · THANK YOU</span><span>10 / 10</span></div>
+</section>
+
+</body>
+</html>
